@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caspers Træningsplan — Muskelopbygning 40+</title>
+    <style>
+        :root {
+            --bg: #0f0f0f;
+            --surface: #1a1a1a;
+            --surface2: #242424;
+            --accent: #4ecdc4;
+            --accent2: #ff6b6b;
+            --text: #e8e8e8;
+            --muted: #888;
+            --border: #333;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            padding: 80px 20px 60px;
+            text-align: center;
+            border-bottom: 3px solid var(--accent);
+        }
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent), #45b7aa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+        }
+        .hero p {
+            color: var(--muted);
+            font-size: 1.15rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .hero .badge {
+            display: inline-block;
+            background: var(--accent);
+            color: #000;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-top: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Nav */
+        nav {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+        nav .container {
+            display: flex;
+            gap: 0;
+            justify-content: center;
+        }
+        nav a {
+            color: var(--muted);
+            text-decoration: none;
+            padding: 16px 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.2s;
+            border-bottom: 3px solid transparent;
+        }
+        nav a:hover {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 60px 0;
+        }
+        section:nth-child(even) {
+            background: var(--surface);
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 8px;
+            color: var(--accent);
+        }
+        h2 .emoji { margin-right: 10px; }
+        .section-subtitle {
+            color: var(--muted);
+            margin-bottom: 30px;
+            font-size: 1rem;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            margin: 30px 0 12px;
+            color: #fff;
+        }
+
+        /* Workout Cards */
+        .workout-card {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 30px;
+            margin: 20px 0;
+        }
+        .workout-card.day-a {
+            border-left: 4px solid var(--accent);
+        }
+        .workout-card.day-b {
+            border-left: 4px solid var(--accent2);
+        }
+        .workout-card h3 {
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .workout-card h3 .day-badge {
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .day-a .day-badge { background: var(--accent); color: #000; }
+        .day-b .day-badge { background: var(--accent2); color: #000; }
+
+        /* Exercise Table */
+        .exercise-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+        }
+        .exercise-table th {
+            text-align: left;
+            padding: 12px 16px;
+            background: rgba(78, 205, 196, 0.1);
+            color: var(--accent);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid var(--border);
+        }
+        .exercise-table td {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+        .exercise-table tr:last-child td {
+            border-bottom: none;
+        }
+        .exercise-table .exercise-name {
+            font-weight: 600;
+            color: #fff;
+        }
+        .exercise-table .exercise-type {
+            font-size: 0.8rem;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+        .exercise-table .sets-reps {
+            font-weight: 600;
+            color: var(--accent);
+            white-space: nowrap;
+        }
+        .exercise-table .rest {
+            color: var(--muted);
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+
+        /* Exercise Details (collapsible) */
+        details {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin: 12px 0;
+            overflow: hidden;
+        }
+        details[open] {
+            border-color: var(--accent);
+        }
+        summary {
+            padding: 16px 20px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            user-select: none;
+        }
+        summary:hover {
+            background: var(--surface2);
+        }
+        summary::marker {
+            color: var(--accent);
+        }
+        .detail-content {
+            padding: 0 20px 20px;
+            color: var(--text);
+            line-height: 1.8;
+        }
+        .detail-content .muscles {
+            display: inline-block;
+            background: rgba(78, 205, 196, 0.15);
+            color: var(--accent);
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin: 4px 4px 8px 0;
+        }
+        .detail-content ol {
+            padding-left: 20px;
+            margin: 10px 0;
+        }
+        .detail-content ol li {
+            margin: 6px 0;
+        }
+        .tip {
+            background: rgba(78, 205, 196, 0.08);
+            border-left: 3px solid var(--accent);
+            padding: 12px 16px;
+            border-radius: 0 8px 8px 0;
+            margin: 12px 0;
+            font-size: 0.95rem;
+        }
+        .tip strong {
+            color: var(--accent);
+        }
+        .warning {
+            background: rgba(255, 107, 107, 0.08);
+            border-left: 3px solid var(--accent2);
+            padding: 12px 16px;
+            border-radius: 0 8px 8px 0;
+            margin: 12px 0;
+            font-size: 0.95rem;
+        }
+        .warning strong {
+            color: var(--accent2);
+        }
+
+        /* Weekly Plan */
+        .week-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+            margin: 20px 0;
+        }
+        .week-day {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px 12px;
+            text-align: center;
+        }
+        .week-day.active {
+            border-color: var(--accent);
+            background: rgba(78, 205, 196, 0.08);
+        }
+        .week-day.cardio {
+            border-color: #f9ca24;
+            background: rgba(249, 202, 36, 0.06);
+        }
+        .week-day .day-name {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--muted);
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+        }
+        .week-day .day-activity {
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .week-day.active .day-activity { color: var(--accent); }
+        .week-day.cardio .day-activity { color: #f9ca24; }
+        .week-day.rest .day-activity { color: var(--muted); font-weight: 400; }
+
+        /* Nutrition */
+        .macro-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin: 20px 0;
+        }
+        .macro-card {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+        }
+        .macro-card .value {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--accent);
+        }
+        .macro-card .label {
+            color: var(--muted);
+            font-size: 0.85rem;
+            margin-top: 4px;
+        }
+        .macro-card.protein { border-top: 3px solid var(--accent); }
+        .macro-card.carbs { border-top: 3px solid #f9ca24; }
+        .macro-card.fat { border-top: 3px solid var(--accent2); }
+        .macro-card.kcal { border-top: 3px solid #a29bfe; }
+
+        .meal-plan {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        .meal-item {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
+            display: grid;
+            grid-template-columns: 100px 1fr auto;
+            gap: 16px;
+            align-items: start;
+        }
+        .meal-item:last-child { border-bottom: none; }
+        .meal-time {
+            font-weight: 700;
+            color: var(--accent);
+            font-size: 0.85rem;
+        }
+        .meal-desc {
+            line-height: 1.6;
+        }
+        .meal-desc strong {
+            color: #fff;
+        }
+        .meal-kcal {
+            color: var(--muted);
+            font-size: 0.85rem;
+            white-space: nowrap;
+        }
+
+        /* Principles List */
+        .principle-list {
+            list-style: none;
+            padding: 0;
+        }
+        .principle-list li {
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+        }
+        .principle-list li:last-child { border-bottom: none; }
+        .principle-list .icon {
+            font-size: 1.4rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        /* Progress */
+        .progress-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+            margin: 20px 0;
+        }
+        .progress-card {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+        }
+        .progress-card h4 {
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+
+        /* Supplement */
+        .supplement-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin: 20px 0;
+        }
+        .supplement-card {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+        }
+        .supplement-card .name {
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 4px;
+        }
+        .supplement-card .dose {
+            color: var(--accent);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+        .supplement-card .desc {
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+
+        /* Video embed placeholder */
+        .video-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 16px;
+            background: rgba(78, 205, 196, 0.1);
+            border-radius: 8px;
+            margin-top: 8px;
+            transition: background 0.2s;
+        }
+        .video-link:hover {
+            background: rgba(78, 205, 196, 0.2);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--muted);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .week-grid { grid-template-columns: repeat(4, 1fr); }
+            .meal-item { grid-template-columns: 1fr; gap: 4px; }
+            .exercise-table { font-size: 0.9rem; }
+            .exercise-table td, .exercise-table th { padding: 10px 10px; }
+            nav a { padding: 14px 14px; font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+    <h1>💪 Caspers Træningsplan</h1>
+    <p>Muskelopbygning & let cardio — 2 dage i træningscenteret om ugen. Effektivt, ledvenligt og bygget til 40+.</p>
+    <span class="badge">Maskiner • Håndvægte • Smith Machine</span>
+</div>
+
+<!-- NAV -->
+<nav>
+    <div class="container">
+        <a href="#oversigt">Ugeplan</a>
+        <a href="#principper">Principper</a>
+        <a href="#dag-a">Dag A</a>
+        <a href="#dag-b">Dag B</a>
+        <a href="#cardio">Cardio</a>
+        <a href="#oevelser">Øvelsesbiblotek</a>
+        <a href="#kost">Kost</a>
+        <a href="#progression">Progression</a>
+        <a href="#kosttilskud">Tilskud</a>
+    </div>
+</nav>
+
+<!-- UGEPLAN -->
+<section id="oversigt">
+    <div class="container">
+        <h2><span class="emoji">📅</span> Ugeplan</h2>
+        <p class="section-subtitle">2 styrketræningsdage + 1–2 lette cardio-sessioner. Resten er restitution.</p>
+
+        <div class="week-grid">
+            <div class="week-day active">
+                <div class="day-name">Man</div>
+                <div class="day-activity">Dag A 🏋️</div>
+            </div>
+            <div class="week-day rest">
+                <div class="day-name">Tirs</div>
+                <div class="day-activity">Hvile</div>
+            </div>
+            <div class="week-day cardio">
+                <div class="day-name">Ons</div>
+                <div class="day-activity">Cardio 🚶</div>
+            </div>
+            <div class="week-day active">
+                <div class="day-name">Tors</div>
+                <div class="day-activity">Dag B 🏋️</div>
+            </div>
+            <div class="week-day rest">
+                <div class="day-name">Fre</div>
+                <div class="day-activity">Hvile</div>
+            </div>
+            <div class="week-day cardio">
+                <div class="day-name">Lør</div>
+                <div class="day-activity">Cardio 🚶</div>
+            </div>
+            <div class="week-day rest">
+                <div class="day-name">Søn</div>
+                <div class="day-activity">Hvile</div>
+            </div>
+        </div>
+
+        <div class="tip">
+            <strong>💡 Fleksibilitet:</strong> Dagene kan flyttes — det vigtige er 2-3 dages hvile mellem styrketræning (f.eks. tirsdag + fredag virker også). Cardio-dagene er valgfrie men anbefalede.
+        </div>
+    </div>
+</section>
+
+<!-- PRINCIPPER -->
+<section id="principper">
+    <div class="container">
+        <h2><span class="emoji">🧠</span> Grundprincipper</h2>
+        <p class="section-subtitle">Mindre volumen, højere kvalitet. Det er nøglen efter 40.</p>
+
+        <ul class="principle-list">
+            <li>
+                <span class="icon">🎯</span>
+                <div>
+                    <strong>2 arbejdssæt per øvelse</strong> — Start med 2 sæt. Når restitutionen tillader det (typisk efter 4-6 uger), kan du øge til 3 sæt. Hvert sæt skal tælle.
+                </div>
+            </li>
+            <li>
+                <span class="icon">🔥</span>
+                <div>
+                    <strong>Tæt på failure</strong> — Hvert sæt skal slutte 1-2 reps fra failure (RPE 8-9). Det er disse sidste reps der driver muskelopbygning. Du skal ikke køre til total failure, men du skal kæmpe de sidste par reps.
+                </div>
+            </li>
+            <li>
+                <span class="icon">⏱️</span>
+                <div>
+                    <strong>Kontrolleret tempo</strong> — 2-3 sekunders excentrisk (nedadgående) fase, 1 sekunds pause, eksplosiv op. Ingen svingende bevægelser. Kontrol = spænding i musklen = vækst.
+                </div>
+            </li>
+            <li>
+                <span class="icon">📈</span>
+                <div>
+                    <strong>Progressivt overload</strong> — Øg vægten med 1-2 kg når du rammer toppen af rep-range i begge sæt. Logfør dine løft.
+                </div>
+            </li>
+            <li>
+                <span class="icon">🛌</span>
+                <div>
+                    <strong>Restitution er helligt</strong> — 48-72 timer mellem styrketræning. 7-8 timers søvn. Det er i restitutionen musklerne vokser — ikke i centeret.
+                </div>
+            </li>
+            <li>
+                <span class="icon">🔄</span>
+                <div>
+                    <strong>Opvarmning</strong> — 5 min let cardio (cykel/gangbånd) + 1-2 lette opvarmningssæt per øvelse inden arbejdssættene. Aldrig kold ind i tunge løft.
+                </div>
+            </li>
+        </ul>
+    </div>
+</section>
+
+<!-- DAG A -->
+<section id="dag-a">
+    <div class="container">
+        <h2><span class="emoji">🅰️</span> Dag A — Fullbody</h2>
+        <p class="section-subtitle">Fokus: Bryst, ryg, ben (quad-dominant), skuldre. Ca. 45-55 min.</p>
+
+        <div class="workout-card day-a">
+            <h3><span class="day-badge">Dag A</span> Styrketræning</h3>
+            <table class="exercise-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Øvelse</th>
+                        <th>Sæt × Reps</th>
+                        <th>Pause</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>A1</td>
+                        <td>
+                            <div class="exercise-name">Leg Press</div>
+                            <div class="exercise-type">Maskine — Squat-mønster</div>
+                        </td>
+                        <td class="sets-reps">2 × 8-10</td>
+                        <td class="rest">2-3 min</td>
+                    </tr>
+                    <tr>
+                        <td>A2</td>
+                        <td>
+                            <div class="exercise-name">Chest Press Maskine</div>
+                            <div class="exercise-type">Maskine — Horisontal push</div>
+                        </td>
+                        <td class="sets-reps">2 × 8-10</td>
+                        <td class="rest">2 min</td>
+                    </tr>
+                    <tr>
+                        <td>A3</td>
+                        <td>
+                            <div class="exercise-name">Lat Pulldown</div>
+                            <div class="exercise-type">Kabel — Vertikal pull</div>
+                        </td>
+                        <td class="sets-reps">2 × 8-10</td>
+                        <td class="rest">2 min</td>
+                    </tr>
+                    <tr>
+                        <td>A4</td>
+                        <td>
+                            <div class="exercise-name">Smith Machine Rumænsk Dødløft</div>
+                            <div class="exercise-type">Smith Machine — Hinge</div>
+                        </td>
+                        <td class="sets-reps">2 × 8-10</td>
+                        <td class="rest">2-3 min</td>
+                    </tr>
+                    <tr>
+                        <td>A5</td>
+                        <td>
+                            <div class="exercise-name">Lateral Raises (håndvægte)</div>
+                            <div class="exercise-type">Håndvægte — Isolation skuldre</div>
+                        </td>
+                        <td class="sets-reps">2 × 10-15</td>
+                        <td class="rest">90 sek</td>
+                    </tr>
+                    <tr>
+                        <td>A6</td>
+                        <td>
+                            <div class="exercise-name">Bicep Curls (håndvægte)</div>
+                            <div class="exercise-type">Håndvægte — Isolation arme</div>
+                        </td>
+                        <td class="sets-reps">2 × 10-12</td>
+                        <td class="rest">90 sek</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- DAG B -->
+<section id="dag-b">
+    <div class="container">
+        <h2><span class="emoji">🅱️</span> Dag B — Fullbody</h2>
+        <p class="section-subtitle">Fokus: Ryg, skuldre, ben (hip-dominant), bryst. Ca. 45-55 min.</p>
+
+        <div class="workout-card day-b">
+            <h3><span class="day-badge">Dag B</span> Styrketræning</h3>
+            <table class="exercise-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Øvelse</th>
+                        <th>Sæt × Reps</th>
+                        <th>Pause</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>B1</td>
+                        <td>
+                            <div class="exercise-name">Seated Row Maskine</div>
+                            <div class="exercise-type">Maskine — Horisontal pull</div>
+                        </td>
+                        <td class="sets-reps">2 × 8-10</td>
+                        <td class="rest">2 min</td>
+                    </tr>
+                    <tr>
+                        <td>B2</td>
+                        <td>
+                            <div class="exercise-name">Shoulder Press Maskine</div>
+                            <div class="exercise-type">Maskine — Vertikal push</div>
+                        </td>
+                        <td class="sets-reps">2 × 8-10</td>
+                        <td class="rest">2 min</td>
+                    </tr>
+                    <tr>
+                        <td>B3</td>
+                        <td>
+                            <div class="exercise-name">Hip Thrust Maskine / Seated Leg Curl</div>
+                            <div class="exercise-type">Maskine — Hip-dominant</div>
+                        </td>
+                        <td class="sets-reps">2 × 10-12</td>
+                        <td class="rest">2 min</td>
+                    </tr>
+                    <tr>
+                        <td>B4</td>
+                        <td>
+                            <div class="exercise-name">Hack Squat Maskine</div>
+                            <div class="exercise-type">Maskine — Squat-mønster</div>
+                        </td>
+                        <td class="sets-reps">2 × 8-10</td>
+                        <td class="rest">2-3 min</td>
+                    </tr>
+                    <tr>
+                        <td>B5</td>
+                        <td>
+                            <div class="exercise-name">Incline Chest Press (håndvægte)</div>
+                            <div class="exercise-type">Håndvægte — Push (øvre bryst)</div>
+                        </td>
+                        <td class="sets-reps">2 × 8-10</td>
+                        <td class="rest">2 min</td>
+                    </tr>
+                    <tr>
+                        <td>B6</td>
+                        <td>
+                            <div class="exercise-name">Tricep Pushdown (kabel)</div>
+                            <div class="exercise-type">Kabel — Isolation arme</div>
+                        </td>
+                        <td class="sets-reps">2 × 10-12</td>
+                        <td class="rest">90 sek</td>
+                    </tr>
+                    <tr>
+                        <td>B7</td>
+                        <td>
+                            <div class="exercise-name">Rear Delt Fly Maskine</div>
+                            <div class="exercise-type">Maskine — Isolation bagskulder</div>
+                        </td>
+                        <td class="sets-reps">2 × 12-15</td>
+                        <td class="rest">90 sek</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- CARDIO -->
+<section id="cardio">
+    <div class="container">
+        <h2><span class="emoji">🫀</span> Cardio</h2>
+        <p class="section-subtitle">Let cardio for hjerte-kar sundhed og restitution — ikke for at "brænde kalorier".</p>
+
+        <div class="workout-card day-a">
+            <h3>Anbefalede cardio-former</h3>
+            <ul class="principle-list">
+                <li>
+                    <span class="icon">🚶</span>
+                    <div>
+                        <strong>Rask gåtur — 30-45 min</strong><br>
+                        Den bedste og mest undervurderede cardio-form. Zone 2 (du kan føre en samtale). Perfekt på hviledage. Mål: 8.000-10.000 skridt dagligt inkl. gåture.
+                    </div>
+                </li>
+                <li>
+                    <span class="icon">🚴</span>
+                    <div>
+                        <strong>Stationær cykel — 20-30 min</strong><br>
+                        Lav belastning på led. Moderat modstand, roligt tempo. Kan bruges som opvarmning (5-10 min) eller selvstændig session.
+                    </div>
+                </li>
+                <li>
+                    <span class="icon">🏊</span>
+                    <div>
+                        <strong>Svømning — 20-30 min</strong><br>
+                        Ultimativ ledvenlig cardio. Hvis du har adgang til en pool, er det guld.
+                    </div>
+                </li>
+            </ul>
+
+            <div class="tip">
+                <strong>💡 Zone 2-reglen:</strong> Du skal kunne føre en samtale under cardio. Kan du ikke snakke, sænk tempoet. Zone 2 cardio forbedrer din restitution, dit hjerte og din generelle sundhed — uden at stjæle fra din muskelopbygning.
+            </div>
+
+            <div class="warning">
+                <strong>⚠️ Undgå:</strong> HIIT / høj-intensitet cardio på hviledage. Det spiser af din restitution og kan sabotere dine styrketræningsresultater. Gem intensiteten til jernene.
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ØVELSESBIBLIOTEK -->
+<section id="oevelser">
+    <div class="container">
+        <h2><span class="emoji">📖</span> Øvelsesbibliotek</h2>
+        <p class="section-subtitle">Klik på en øvelse for teknik, tips og videolink.</p>
+
+        <h3>Dag A — Øvelser</h3>
+
+        <details>
+            <summary>🦵 A1: Leg Press</summary>
+            <div class="detail-content">
+                <span class="muscles">Quadriceps</span>
+                <span class="muscles">Glutes</span>
+                <span class="muscles">Hamstrings</span>
+                <ol>
+                    <li>Sæt dig i maskinen med ryggen fladt mod puden.</li>
+                    <li>Placer fødderne skulderbredde fra hinanden, midt på pladen.</li>
+                    <li>Lås maskinen af og sænk langsomt pladen mod dig (2-3 sek) til knæene er ca. 90 grader.</li>
+                    <li>Pres eksplosivt op uden at låse knæene helt ud.</li>
+                    <li>Hold fødderne flade hele vejen — skub igennem hele foden.</li>
+                </ol>
+                <div class="tip">
+                    <strong>💡 Tip:</strong> Fødderne højere på pladen = mere glutes/hamstrings. Lavere = mere quad fokus. Start med midterposition.
+                </div>
+                <a class="video-link" href="https://www.youtube.com/results?search_query=leg+press+proper+form+machine" target="_blank">▶️ Søg videoguide</a>
+            </div>
+        </details>
+
+        <details>
+            <summary>🏋️ A2: Chest Press Maskine</summary>
+            <div class="detail-content">
+                <span class="muscles">Bryst</span>
+                <span class="muscles">Triceps</span>
+                <span class="muscles">Forreste skulder</span>
+                <ol>
+                    <li>Juster sædet så håndtagene er ud for midten af brystet.</li>
+                    <li>Sæt dig med ryggen fladt mod puden, skuldrene trukket ned og tilbage.</li>
+                    <li>Pres håndtagene frem (pust ud), stop lige før armene er helt strakte.</li>
+                    <li>Sænk langsomt tilbage (2-3 sek) til du mærker et stræk i brystet.</li>
+                </ol>
+                <div class="tip">
+                    <strong>💡 Tip:</strong> Tænk på at presse med albuerne, ikke hænderne. Det holder fokus på brystmuskulaturen.
+                </div>
+                <a class="video-link" href="https://www.youtube.com/results?search_query=chest+press+machine+proper+form" target="_blank">▶️ Søg videoguide</a>
+            </div>
+        </details>
+
+        <details>
+            <summary>💪 A3: Lat Pulldown</summary>
+            <div class="detail-content">
+                <span class="muscles">Latissimus</span>
+                <span class="muscles">Biceps</span>
+                <span class="muscles">Øvre ryg</span>
+                <ol>
+                    <li>Grib stangen lidt bredere end skulderbredde (overhåndsgreb).</li>
+                    <li>Sæt dig med låsepuden stramt over lårene. Læn dig <em>let</em> bagover (10-15°).</li>
+                    <li>Træk stangen ned mod øverste bryst — tænk "albuer ned i lommerne".</li>
+                    <li>Klem rygmusklerne i bunden. Sænk langsomt op igen (2-3 sek).</li>
+                </ol>
+                <div class="tip">
+                    <strong>💡 Tip:</strong> Lad være med at trække med hænderne — forestil dig at dine hænder bare er kroge, og at du trækker med albuerne.
+                </div>
+                <a class="video-link" href="https://www.youtube.com/results?search_query=lat+pulldown+proper+form" target="_blank">▶️ Søg videoguide</a>
+            </div>
+        </details>
+
+        <details>
+            <summary>🔗 A4: Smith Machine Rumænsk Dødløft (RDL)</summary>
+            <div class="detail-content">
+                <span class="muscles">Hamstrings</span>
+                <span class="muscles">Glutes</span>
+                <span class="muscles">Nedre ryg</span>
+                <ol>
+                    <li>Stil dig midt i Smith maskinen med stangen foran lårene.</li>
+                    <li>Grib stangen skulderbredde. Skuldrene trukket ned og tilbage.</li>
+                    <li>Med en <em>minimal</em> bøjning i knæene, skub hoften bagud og sænk stangen langs lårene.</li>
+                    <li>Gå ned til du mærker et tydeligt stræk i baglåret (typisk midt på skinneben).</li>
+                    <li>Klem ballerne sammen og pres hoften fremad for at komme op.</li>
+                </ol>
+                <div class="tip">
+                    <strong>💡 Tip:</strong> Smith maskinen giver stabilitet, men du skal stadig holde ryggen helt neutral — ALDRIG rundet. Tænk "stolt bryst" hele vejen.
+                </div>
+                <div class="warning">
+                    <strong>⚠️ Vigtigt:</strong> Hvis du mærker det i lænden mere end i baglåret, skubber du ikke hoften langt nok bagud. Forestil dig at du lukker en bildør med numsen.
+                </div>
+                <a class="video-link" href="https://www.youtube.com/results?search_query=smith+machine+romanian+deadlift+form" target="_blank">▶️ Søg videoguide</a>
+            </div>
+        </details>
+
+        <details>
+            <summary>🏔️ A5: Lateral Raises</summary>
+            <div class="detail-content">
+                <span class="muscles">Sideskuldre (medial delt)</span>
+                <ol>
+                    <li>Stå med en håndvægt i hver hånd, armene langs kroppen.</li>
+                    <li>Løft armene ud til siden til de er parallelle med gulvet (eller lidt under).</li>
+                    <li>Hold en <em>let</em> bøjning i albuerne (som om du holder en vandkande og hælder).</li>
+                    <li>Sænk langsomt ned (3 sek) — det er her magien sker.</li>
+                </ol>
+                <div class="tip">
+                    <strong>💡 Tip:</strong> Brug LETTE vægte. Ego-løft med tunge vægte = du svinger med hele kroppen og skuldren gør ingenting. 6-10 kg er rigeligt for de fleste.
+                </div>
+                <a class="video-link" href="https://www.youtube.com/results?search_query=lateral+raise+proper+form+light+weight" target="_blank">▶️ Søg videoguide</a>
+            </div>
+        </details>
+
+        <details>
+            <summary>💪 A6: Bicep Curls (håndvægte)</summary>
+            <div class="detail-content">
+                <span class="muscles">Biceps</span>
+                <span class="muscles">Underarme</span>
+                <ol>
+                    <li>Stå med en håndvægt i hver hånd, armene strakt ned, håndflader fremad.</li>
+                    <li>Curl vægten op mod skuldrene. Hold albuerne tæt ind til kroppen — de skal ikke bevæge sig.</li>
+                    <li>Klem biceps i toppen. Sænk langsomt ned (2-3 sek).</li>
+                </ol>
+                <div class="tip">
+                    <strong>💡 Tip:</strong> Alternerende (én arm ad gangen) giver bedre fokus og mind-muscle connection.
+                </div>
+                <a class="video-link" href="https://www.youtube.com/results?search_query=dumbbell+bicep+curl+proper+form" target="_blank">▶️ Søg videoguide</a>
+            </div>
+        </details>
+
+        <h3>Dag B — Øvelser</h3>
+
+        <details>
+            <summary>🚣 B1: Seated Row Maskine</summary>
+            <div class="detail-content">
+                <span class="muscles">Øvre ryg</span>
+                <span class="muscles">Latissimus</span>
+                <span class="muscles">Biceps</span>
+                <span class="muscles">Bagskulder</span>
+                <ol>
+                    <li>Sæt brystpuden så armene er næsten strakte når du griber håndtagene.</li>
+                    <li>Træk håndtagene ind mod maveregionen — klem skulderbladene sammen.</li>
+                    <li>Hold positionen 1 sek. Sænk langsomt tilbage (2-3 sek).</li>
+                </ol>
+                <div class="tip">
+                    <strong>💡 Tip:</strong> Lad brystpuden gøre arbejdet med at stabilisere. Fokuser 100% på at klemme ryggen sammen.
+                </div>
+                <a class="video-link" href="https://www.youtube.com/results?search_query=seated+row+machine+proper+form" target="_blank">▶️ Søg videoguide</a>
+            </div>
+        </details>
+
+        <details>
+            <summary>🏋️ B2: Shoulder Press Maskine</summary>
+            <div class="detail-content">
+                <span class="muscles">Skuldre (alle hoveder)</span>
+                <span class="muscles">Triceps</span>
+                <ol>
+                    <li>Juster sædet så håndtagene er lige ved skulderhøjde.</li>
+                    <li>Sæt dig med ryggen fast mod puden. Grib håndtagene.</li>
+                    <li>Pres opad — stop lige før armene er helt låste.</li>
+                    <li>Sænk langsomt ned (2-3 sek) til startposition.</li>
+                </ol>
+                <div class="tip">
+                    <strong>💡 Tip:</strong> Hold core spændt og undgå at svaje i ryggen. Maskinen giver stabilitet, men din core skal stadig arbejde.
+                </div>
+                <a class="video-link" href="https://www.youtube.com/results?search_query=shoulder+press+machine+proper+form" target="_blank">▶️ Søg videoguide</a>
+            </div>
+        </details>
+
+        <details>
+            <summary>🦵 B3: Hip Thrust Maskine / Seated Leg Curl</summary>
+            <div class="detail-content">
+                <span class="muscles">Glutes</span>
+                <span class="muscles">Hamstrings</span>
+                <p><strong>Option 1: Hip Thrust Maskine</strong> (hvis tilgængelig)</p>
+                <ol>
+                    <li>Sæt dig i maskinen med øvre ryg mod puden og puden over hoften.</li>
+                    <li>Fødderne fladt på gulvet, skulderbredde.</li>
+                    <li>Pres hoften opad — klem ballerne HÅRDT i toppen (1-2 sek pause).</li>
+                    <li>Sænk langsomt ned.</li>
+                </ol>
+                <p style="margin-top: 16px;"><strong>Option 2: Seated Leg Curl</strong></p>
+                <ol>
+                    <li>Juster maskinen så knæleddet er midt for maskinens drejepunkt.</li>
+                    <li>Curl benpuden ned og bagud. Klem i bunden.</li>
+                    <li>Sænk langsomt op (2-3 sek).</li>
+                </ol>
+                <a class="video-link" href="https://www.youtube.com/results?search_query=hip+thrust+machine+OR+seated+leg+curl+form" target="_blank">▶️ Søg videoguide</a>
+            </div>
+        </details>
+
+        <details>
+            <summary>🦵 B4: Hack Squat Maskine</summary>
+            <div class="detail-content">
+                <span class="muscles">Quadriceps</span>
+                <span class="muscles">Glutes</span>
+                <ol>
+                    <li>Stil dig i maskinen med skuldrene under puderne, ryggen fladt mod rygpuden.</li>
+                    <li>Fødderne skulderbredde, let drejet udad (ca. 15-30°).</li>
+                    <li>Lås af og sænk langsomt ned (2-3 sek) til mindst 90° i knæene.</li>
+                    <li>Pres eksplosivt op. Lås ikke knæene helt ud i toppen.</li>
+                </ol>
+                <div class="tip">
+                    <strong>💡 Tip:</strong> Hack squat er fantastisk for quad-udvikling fordi maskinen holder dig stabil. Eksperimenter med fod-placering: lavere = mere quads, højere = mere glutes.
+                </div>
+                <a class="video-link" href="https://www.youtube.com/results?search_query=hack+squat+machine+proper+form" target="_blank">▶️ Søg videoguide</a>
+            </div>
+        </details>
+
+        <details>
+            <summary>🏋️ B5: Incline Dumbbell Press</summary>
+            <div class="detail-content">
+                <span class="muscles">Øvre bryst</span>
+                <span class="muscles">Forreste skulder</span>
+                <span class="muscles">Triceps</span>
+                <ol>
+                    <li>Sæt bænken til ca. 30-45° hældning.</li>
+                    <li>Hold en håndvægt i hver hånd ved skulderhøjde, håndflader fremad.</li>
+                    <li>Pres vægtene op i en let bue så de næsten mødes i toppen.</li>
+                    <li>Sænk langsomt ned (2-3 sek) til et godt stræk i brystet.</li>
+                </ol>
+                <div class="tip">
+                    <strong>💡 Tip:</strong> 30° giver mere brystfokus end 45°. Brug en vinkel der føles godt i skuldrene.
+                </div>
+                <a class="video-link" href="https://www.youtube.com/results?search_query=incline+dumbbell+press+proper+form" target="_blank">▶️ Søg videoguide</a>
+            </div>
+        </details>
+
+        <details>
+            <summary>💪 B6: Tricep Pushdown (kabel)</summary>
+            <div class="detail-content">
+                <span class="muscles">Triceps</span>
+                <ol>
+                    <li>Sæt kabelmaskinen med et reb eller lige stang i top-position.</li>
+                    <li>Stå tæt på maskinen, albuerne ind til siden, let foroverbøjet.</li>
+                    <li>Pres nedad til armene er fuldt strakte. Klem triceps.</li>
+                    <li>Sænk langsomt op (2-3 sek) — stop når underarmene er parallelle med gulvet.</li>
+                </ol>
+                <div class="tip">
+                    <strong>💡 Tip:</strong> Brug reb-håndtaget og split dem i bunden for maksimal tricep-kontraktion.
+                </div>
+                <a class="video-link" href="https://www.youtube.com/results?search_query=tricep+cable+pushdown+rope+form" target="_blank">▶️ Søg videoguide</a>
+            </div>
+        </details>
+
+        <details>
+            <summary>🦅 B7: Rear Delt Fly Maskine (Reverse Pec Deck)</summary>
+            <div class="detail-content">
+                <span class="muscles">Bagskulder</span>
+                <span class="muscles">Øvre ryg</span>
+                <ol>
+                    <li>Sid med brystet mod puden i pec deck maskinen (vendt modsat).</li>
+                    <li>Grib håndtagene med armene næsten strakte (let bøjning i albuen).</li>
+                    <li>Åbn armene ud til siden — klem skulderbladene sammen.</li>
+                    <li>Hold 1 sek i det åbne punkt. Sænk langsomt tilbage.</li>
+                </ol>
+                <div class="tip">
+                    <strong>💡 Tip:</strong> Brug let vægt og fokuser på at klemme. Bagskuldren er en lille muskel — den behøver ikke tung belastning.
+                </div>
+                <a class="video-link" href="https://www.youtube.com/results?search_query=reverse+pec+deck+rear+delt+fly+form" target="_blank">▶️ Søg videoguide</a>
+            </div>
+        </details>
+    </div>
+</section>
+
+<!-- KOST -->
+<section id="kost">
+    <div class="container">
+        <h2><span class="emoji">🍽️</span> Kost & Ernæring</h2>
+        <p class="section-subtitle">Du kan ikke ud-træne en dårlig kost. Protein er konge for muskelopbygning.</p>
+
+        <h3>Daglige makro-mål (ca.)</h3>
+        <p style="color: var(--muted); margin-bottom: 10px;">Baseret på en mand på ca. 80 kg med moderat aktivitetsniveau. Juster efter din vægt.</p>
+
+        <div class="macro-grid">
+            <div class="macro-card kcal">
+                <div class="value">2.400</div>
+                <div class="label">Kalorier / dag</div>
+            </div>
+            <div class="macro-card protein">
+                <div class="value">140-160g</div>
+                <div class="label">Protein (1.8-2g/kg)</div>
+            </div>
+            <div class="macro-card carbs">
+                <div class="value">250-300g</div>
+                <div class="label">Kulhydrater</div>
+            </div>
+            <div class="macro-card fat">
+                <div class="value">70-80g</div>
+                <div class="label">Fedt</div>
+            </div>
+        </div>
+
+        <div class="tip">
+            <strong>💡 Nøglereglen:</strong> Sigt efter <strong>30-40g protein per måltid</strong>, fordelt over 4 måltider. Det er den mængde kroppen kan udnytte effektivt per session. Forskning viser at det er vigtigere end total protein — fordelingen tæller.
+        </div>
+
+        <h3>Eksempel-dagsmenu</h3>
+        <div class="meal-plan">
+            <div class="meal-item">
+                <div class="meal-time">☀️ Morgenmad</div>
+                <div class="meal-desc">
+                    <strong>Havregrød med protein</strong><br>
+                    80g havregryn + 1 scoop proteinpulver + 1 banan + håndfuld blåbær + skyr ovenpå
+                </div>
+                <div class="meal-kcal">~550 kcal<br>38g protein</div>
+            </div>
+            <div class="meal-item">
+                <div class="meal-time">🌤️ Frokost</div>
+                <div class="meal-desc">
+                    <strong>Kylling/laks + ris + grøntsager</strong><br>
+                    150g kyllingebryst eller laks + 80g ris (tørvægt) + broccoli, asparges eller spinat + 1 spsk olivenolie
+                </div>
+                <div class="meal-kcal">~600 kcal<br>42g protein</div>
+            </div>
+            <div class="meal-item">
+                <div class="meal-time">🥜 Snack</div>
+                <div class="meal-desc">
+                    <strong>Skyr + nødder</strong><br>
+                    200g skyr (Arla Protein) + 30g mandler eller valnødder + evt. lidt honning
+                </div>
+                <div class="meal-kcal">~350 kcal<br>32g protein</div>
+            </div>
+            <div class="meal-item">
+                <div class="meal-time">🌙 Aftensmad</div>
+                <div class="meal-desc">
+                    <strong>Hakket oksekød / kalkun + kartofler + salat</strong><br>
+                    150g hakket oksekød (5-8%) eller kalkun + 200g kartofler/søde kartofler + stor blandet salat + dressing
+                </div>
+                <div class="meal-kcal">~650 kcal<br>40g protein</div>
+            </div>
+            <div class="meal-item">
+                <div class="meal-time">🌜 Sen snack</div>
+                <div class="meal-desc">
+                    <strong>Hytteost eller kasein-shake</strong><br>
+                    200g hytteost med lidt frugt — eller 1 scoop kaseinprotein i mælk. Langsomt protein til natten.
+                </div>
+                <div class="meal-kcal">~250 kcal<br>28g protein</div>
+            </div>
+        </div>
+
+        <h3>De gyldne kostregler</h3>
+        <ul class="principle-list">
+            <li>
+                <span class="icon">🥩</span>
+                <div><strong>Protein ved HVERT måltid.</strong> Kylling, fisk, æg, skyr, hytteost, bønner, proteinpulver. Sigt efter 30-40g per måltid.</div>
+            </li>
+            <li>
+                <span class="icon">🥦</span>
+                <div><strong>Grøntsager ved hvert hovedmåltid.</strong> Fiber, vitaminer, mæthed. Kræver ikke måling — bare fyld op.</div>
+            </li>
+            <li>
+                <span class="icon">💧</span>
+                <div><strong>Drik 2-3 liter vand dagligt.</strong> Dehydrering = dårligere performance, langsommere restitution, og dårligere muskelopbygning.</div>
+            </li>
+            <li>
+                <span class="icon">🕐</span>
+                <div><strong>Spis inden for 2 timer efter træning.</strong> Et måltid med 30-40g protein + kulhydrater. Det behøver ikke være et shake — et ordentligt måltid er bedre.</div>
+            </li>
+            <li>
+                <span class="icon">🍺</span>
+                <div><strong>Minimér alkohol.</strong> Alkohol hæmmer proteinsyntesen og ødelægger søvnkvaliteten. 1-2 genstande i weekenden er fint — dagligt forbrug sænker resultater markant.</div>
+            </li>
+            <li>
+                <span class="icon">📱</span>
+                <div><strong>Track i starten.</strong> Brug en app som MyFitnessPal de første 2-3 uger for at lære portionsstørrelser. Derefter kan du køre på øjemål.</div>
+            </li>
+        </ul>
+
+        <div class="warning">
+            <strong>⚠️ Bulking vs. rekomposition:</strong> Hvis du er normalvægtig eller let overvægtig, behøver du ikke "bulke". Spis ved vedligehold eller i et lille overskud (+200-300 kcal på træningsdage). Du kan bygge muskler og tabe fedt samtidig som nybegynder — det hedder rekomposition.
+        </div>
+    </div>
+</section>
+
+<!-- PROGRESSION -->
+<section id="progression">
+    <div class="container">
+        <h2><span class="emoji">📈</span> Progression & Logbog</h2>
+        <p class="section-subtitle">Uden progression ingen vækst. Uden logbog ingen progression.</p>
+
+        <div class="progress-grid">
+            <div class="progress-card">
+                <h4>🔰 Uge 1-2: Indkøring</h4>
+                <p>Find dine startvægte. Brug denne tid til at lære maskinerne og mærke efter korrekt teknik. 2 sæt per øvelse. RPE 7 (3 reps i reserve).</p>
+            </div>
+            <div class="progress-card">
+                <h4>⚡ Uge 3-4: Tænd op</h4>
+                <p>Øg intensiteten til RPE 8-9 (1-2 reps fra failure). Hvis du rammer toppen af rep-range i begge sæt → øg vægten næste gang med mindste mulige stigning (typisk 1-2.5 kg).</p>
+            </div>
+            <div class="progress-card">
+                <h4>📊 Uge 5-8: Full gas</h4>
+                <p>Du kører nu fuldt program. Overvej at tilføje et 3. sæt på 1-2 øvelser hvis restitutionen er i orden. Fortsæt med at logge og øge vægte.</p>
+            </div>
+            <div class="progress-card">
+                <h4>🔄 Uge 9: Deload</h4>
+                <p>Halver volumen (1 sæt per øvelse) og sænk vægten 30-40%. En uge med aktiv restitution. Derefter starter du en ny blok — stærkere end før.</p>
+            </div>
+        </div>
+
+        <h3>Sådan logger du</h3>
+        <div class="tip">
+            <strong>💡 Simpel logbog:</strong> Brug bare Notes-appen på din telefon. For hver øvelse: <code>Øvelse: Vægt × Reps, Vægt × Reps</code><br>
+            F.eks.: <code>Leg Press: 80kg × 10, 80kg × 9</code><br>
+            Når du rammer <code>80kg × 10, 80kg × 10</code> → næste gang: <code>82.5kg</code>.<br><br>
+            Alternativt: Apps som <strong>Strong</strong> eller <strong>Hevy</strong> (begge gratis) gør det nemt at tracke.
+        </div>
+    </div>
+</section>
+
+<!-- KOSTTILSKUD -->
+<section id="kosttilskud">
+    <div class="container">
+        <h2><span class="emoji">💊</span> Kosttilskud</h2>
+        <p class="section-subtitle">95% af supplementer er spild af penge. Her er de 5% der faktisk virker.</p>
+
+        <div class="supplement-grid">
+            <div class="supplement-card">
+                <div class="name">Kreatin Monohydrat</div>
+                <div class="dose">5g dagligt</div>
+                <div class="desc">Det mest veldokumenterede supplement nogensinde. Øger styrke, muskelopbygning og restitution. Tag det hver dag — tidspunktet er ligegyldigt. Billigt og sikkert.</div>
+            </div>
+            <div class="supplement-card">
+                <div class="name">Proteinpulver (Whey)</div>
+                <div class="dose">1-2 scoops ved behov</div>
+                <div class="desc">Ikke nødvendigt hvis du rammer dit proteinmål med mad. Men praktisk til morgenmad eller post-workout. Whey isolat er bedst hvis du er laktose-sensitiv.</div>
+            </div>
+            <div class="supplement-card">
+                <div class="name">Vitamin D3</div>
+                <div class="dose">2000-4000 IU dagligt</div>
+                <div class="desc">Specielt vigtigt i Danmark fra oktober til april (ingen sol = ingen D-vitamin). Påvirker testosteron, immunforsvar og muskelfunction.</div>
+            </div>
+            <div class="supplement-card">
+                <div class="name">Magnesium</div>
+                <div class="dose">200-400mg om aftenen</div>
+                <div class="desc">Hjælper søvnkvalitet, muskelrestitution og reducerer kramper. Magnesium glycinat eller citrat foretrækkes.</div>
+            </div>
+            <div class="supplement-card">
+                <div class="name">Omega-3 (Fiskeolie)</div>
+                <div class="dose">2-3g dagligt (EPA/DHA)</div>
+                <div class="desc">Anti-inflammatorisk, godt for led og hjerte. Særligt vigtigt hvis du ikke spiser fed fisk 2-3 gange om ugen.</div>
+            </div>
+        </div>
+
+        <div class="warning">
+            <strong>⚠️ Skip:</strong> BCAAs (du får dem fra protein), testosteron-boostere (virker ikke), fat burners (virker ikke), pre-workout (koffein + vand gør det samme). Gem pengene.
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="container">
+        <p>🤖 Bygget af Jarvis til Casper — April 2026</p>
+        <p style="margin-top: 8px;">Baseret på forskning fra Men's Health, GymNation, Stanford Lifestyle Medicine, Mayo Clinic m.fl.</p>
+        <p style="margin-top: 8px; font-style: italic;">Konsulter en læge før du starter et nyt træningsprogram — især hvis du har eksisterende skader eller helbredsproblemer.</p>
+    </div>
+</footer>
+
+</body>
+</html>
